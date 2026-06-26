@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login | SentimentAI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#196fc0",
+                    "secondary-fixed": "#d8e2ff",
+                    "tertiary-fixed": "#d4e3ff",
+                    "surface-dim": "#d2d9f4",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#004395",
+                    "inverse-primary": "#b4c5ff",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed": "#001c39",
+                    "tertiary-fixed-dim": "#a4c9ff",
+                    "surface-container-high": "#e2e7ff",
+                    "on-background": "#131b2e",
+                    "surface-container": "#eaedff",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#434655",
+                    "secondary-container": "#2170e4",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-variant": "#dae2fd",
+                    "on-tertiary-fixed-variant": "#004883",
+                    "error-container": "#ffdad6",
+                    "primary": "#004ac6",
+                    "secondary": "#0058be",
+                    "on-secondary-container": "#fefcff",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "surface": "#faf8ff",
+                    "background": "#faf8ff",
+                    "tertiary": "#00569c",
+                    "inverse-surface": "#283044",
+                    "on-primary-fixed": "#00174b",
+                    "on-primary-container": "#eeefff",
+                    "primary-fixed": "#dbe1ff",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "surface-container-highest": "#dae2fd",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "surface-container-low": "#f2f3ff",
+                    "on-tertiary-container": "#ebf1ff",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed": "#001a42",
+                    "primary-container": "#2563eb",
+                    "outline": "#737686",
+                    "inverse-on-surface": "#eef0ff",
+                    "surface-tint": "#0053db",
+                    "outline-variant": "#c3c6d7",
+                    "surface-bright": "#faf8ff",
+                    "on-tertiary": "#ffffff",
+                    "on-surface": "#131b2e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "64px",
+                    "lg": "40px",
+                    "sm": "16px",
+                    "container-max": "1280px",
+                    "gutter": "24px",
+                    "base": "4px",
+                    "md": "24px",
+                    "xs": "8px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "mono-label": ["Courier Prime"],
+                    "body-lg": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "mono-label": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+
+<base target="_blank">
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-white">
+<main class="min-h-screen flex flex-col md:flex-row overflow-hidden">
+<!-- Left Side: Login Form -->
+<section class="w-full md:w-1/2 flex items-center justify-center p-md lg:p-xl z-10 bg-white">
+<div class="max-w-md w-full">
+<!-- Brand Anchor -->
+<div class="mb-lg">
+<div class="flex items-center gap-xs mb-md">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">insights</span>
+<h1 class="font-headline-md text-headline-md font-bold tracking-tight text-primary">SentimentAI</h1>
+</div>
+<h2 class="font-display-lg text-display-lg-mobile md:text-headline-md font-bold text-on-background mb-xs">Welcome Back</h2>
+<p class="font-body-md text-on-surface-variant">Access AI-powered news intelligence and real-time market sentiment.</p>
+</div>
+<form class="space-y-sm" id="loginForm" onsubmit="handleLogin(event)">
+<!-- Email Field -->
+<div class="space-y-xs">
+<label class="font-label-md text-label-md uppercase text-on-surface-variant block" for="email">Email Address</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">mail</span>
+<input class="w-full h-[44px] pl-10 pr-4 bg-surface-container-low border border-outline-variant rounded-lg font-body-md text-on-surface focus:border-primary focus:ring-0 transition-all" id="email" placeholder="name@company.com" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-xs">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md uppercase text-on-surface-variant" for="password">Password</label>
+<a class="font-label-md text-label-md text-primary hover:underline transition-all" href="#">Forgot password?</a>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">lock</span>
+<input class="w-full h-[44px] pl-10 pr-12 bg-surface-container-low border border-outline-variant rounded-lg font-body-md text-on-surface focus:border-primary focus:ring-0 transition-all" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-primary transition-colors" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined" id="passIcon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Remember Me -->
+<div class="flex items-center gap-xs py-xs">
+<input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary/20" id="remember" type="checkbox"/>
+<label class="font-body-sm text-body-sm text-on-surface-variant cursor-pointer" for="remember">Remember me for 30 days</label>
+</div>
+<!-- CTA Button -->
+<button class="w-full h-[44px] bg-primary-container text-white font-headline-sm text-body-md font-semibold rounded-lg hover:bg-primary transition-all active:scale-[0.98] shadow-md hover:shadow-lg flex items-center justify-center gap-xs" type="submit">
+                        Login to Dashboard
+                        <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</form>
+<!-- Divider -->
+<div class="relative my-lg">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-outline-variant"></div>
+</div>
+<div class="relative flex justify-center text-label-md uppercase">
+<span class="bg-white px-md text-on-surface-variant font-label-md">Or continue with</span>
+</div>
+</div>
+<!-- Secondary Auth -->
+<div class="grid grid-cols-2 gap-sm">
+<button class="h-[44px] border border-outline-variant rounded-lg font-body-sm font-semibold text-on-surface hover:bg-surface-container transition-all flex items-center justify-center gap-xs">
+<svg class="w-5 h-5" viewbox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="currentColor"></path><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="currentColor"></path><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="currentColor"></path><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="currentColor"></path></svg>
+                        Google
+                    </button>
+<button class="h-[44px] border border-outline-variant rounded-lg font-body-sm font-semibold text-on-surface hover:bg-surface-container transition-all flex items-center justify-center gap-xs">
+<svg class="w-5 h-5" viewbox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.419 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482C19.138 20.161 22 16.416 22 12c0-5.523-4.477-10-10-10z" fill="currentColor"></path></svg>
+                        GitHub
+                    </button>
+</div>
+<p class="mt-lg text-center font-body-sm text-on-surface-variant">
+                    Don't have an account? 
+                    <a class="text-primary font-semibold hover:underline" href="register.html">Create an account</a>
+</p>
+</div>
+</section>
+<!-- Right Side: Visual/Illustration -->
+<section class="hidden md:flex w-1/2 relative gradient-mesh overflow-hidden items-center justify-center">
+<!-- Background Decorative Elements -->
+<div class="absolute inset-0 opacity-30">
+<div class="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-primary rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-10%] left-[-10%] w-[400px] h-[400px] bg-secondary-container rounded-full blur-[100px]"></div>
+</div>
+<!-- Central Composition -->
+<div class="relative z-10 w-full px-xl">
+<!-- Main Illustration Placeholder -->
+<div class="relative w-full aspect-square max-w-[500px] mx-auto">
+<div class="absolute inset-0 glass-card rounded-[2rem] p-lg flex flex-col justify-between border-white/50">
+<div class="space-y-sm">
+<div class="h-8 w-1/3 bg-primary-fixed rounded-full"></div>
+<div class="h-4 w-full bg-surface-container-highest/50 rounded-full"></div>
+<div class="h-4 w-4/5 bg-surface-container-highest/50 rounded-full"></div>
+</div>
+<!-- Floating Cards Overlay -->
+<div class="relative h-2/3">
+<div class="w-full h-full rounded-xl bg-cover bg-center shadow-inner opacity-80" data-alt="A sophisticated 3D visualization of abstract news data flowing like a stream of crystalline light particles through a digital landscape. The aesthetic is clean and futuristic, featuring a palette of electric blue, soft silver, and deep indigo. Soft bokeh effects and high-end glassmorphic textures create a sense of depth and precision, reflecting the power of AI analysis." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuALfjrwU91URSg7OgMJAkjEN958MrcjpZe1GT8t3q8zwTsRScxOHxI-WXmZoWqi_uCDhuOkB0RowNaOlGQuSCE9Bc_jnh1hrguClL4x6YqOqDos1X4Ru9IVvrUTUTFU4GQoyVEJS-pbSniZQP1baTz11cLqyDQEycicMWCGweTFcOgzfZo8-Q5ax-AcoRYqTUOVBpF3fTekyVQnk2fGDhOnwgo9Rj3rAaPgzBNXXonxiSQP804-elQ-QFkDoHUJXXclRMnjQhlkhrk')"></div>
+</div>
+</div>
+<!-- Sentiment Card: Positive -->
+<div class="absolute -top-10 -right-6 glass-card p-sm rounded-xl floating" style="animation-delay: 0.5s;">
+<div class="flex items-center gap-xs">
+<div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-green-600 text-sm" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface-variant text-[10px] uppercase">Market Sentiment</p>
+<p class="font-headline-sm text-sm font-bold text-green-700">Positive +84%</p>
+</div>
+</div>
+</div>
+<!-- Sentiment Card: Live Analysis -->
+<div class="absolute top-1/2 -left-12 glass-card p-sm rounded-xl floating" style="animation-delay: 2s;">
+<div class="flex items-center gap-xs">
+<span class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+</span>
+<p class="font-body-sm font-semibold text-primary">Live AI Analysis...</p>
+</div>
+</div>
+<!-- Sentiment Card: Negative/Risk -->
+<div class="absolute -bottom-6 right-10 glass-card p-sm rounded-xl floating" style="animation-delay: 1.2s;">
+<div class="flex items-center gap-xs">
+<div class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-rose-600 text-sm" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface-variant text-[10px] uppercase">Risk Alert</p>
+<p class="font-headline-sm text-sm font-bold text-rose-700">Volatility Detected</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Descriptive Text beneath illustration -->
+<div class="mt-lg text-center max-w-sm mx-auto">
+<h3 class="font-headline-sm text-headline-sm text-on-background font-bold mb-xs">Uncover the Signal</h3>
+<p class="font-body-md text-on-surface-variant">Our neural engines process millions of global news points in milliseconds to bring you actionable market sentiment.</p>
+</div>
+</div>
+<!-- Footer-style credits on right side -->
+<div class="absolute bottom-md left-md right-md flex justify-between items-center px-md text-on-surface-variant/60 font-label-md">
+<span>SENTIMENT AI © 2024</span>
+<div class="flex gap-md">
+<a class="hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms</a>
+</div>
+</div>
+</section>
+</main>
+
+    <script src="script.js"></script>
+</body></html>

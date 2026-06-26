@@ -1,0 +1,25 @@
+.glass {
+background: rgba(255, 255, 255, 0.8);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+}
+.soft-shadow {
+box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+.sentiment-meter {
+height: 6px;
+background: linear-gradient(to right, #ba1a1a 0%, #ffdad6 45%, #eaedff 55%, #d8e2ff 75%, #00569c 100%);
+border-radius: 999px;
+position: relative;
+}
+.sentiment-needle {
+width: 12px;
+height: 12px;
+background: #004ac6;
+border: 2px solid white;
+border-radius: 50%;
+position: absolute;
+top: 50%;
+transform: translate(-50%, -50%);
+box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}

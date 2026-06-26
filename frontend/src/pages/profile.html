@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profile - SentimentAI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+    <link rel="stylesheet" href="profile.css">
+
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#196fc0",
+                        "secondary-fixed": "#d8e2ff",
+                        "tertiary-fixed": "#d4e3ff",
+                        "surface-dim": "#d2d9f4",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#004395",
+                        "inverse-primary": "#b4c5ff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#001c39",
+                        "tertiary-fixed-dim": "#a4c9ff",
+                        "surface-container-high": "#e2e7ff",
+                        "on-background": "#131b2e",
+                        "surface-container": "#eaedff",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#434655",
+                        "secondary-container": "#2170e4",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#dae2fd",
+                        "on-tertiary-fixed-variant": "#004883",
+                        "error-container": "#ffdad6",
+                        "primary": "#004ac6",
+                        "secondary": "#0058be",
+                        "on-secondary-container": "#fefcff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface": "#faf8ff",
+                        "background": "#faf8ff",
+                        "tertiary": "#00569c",
+                        "inverse-surface": "#283044",
+                        "on-primary-fixed": "#00174b",
+                        "on-primary-container": "#eeefff",
+                        "primary-fixed": "#dbe1ff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "surface-container-highest": "#dae2fd",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "surface-container-low": "#f2f3ff",
+                        "on-tertiary-container": "#ebf1ff",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#001a42",
+                        "primary-container": "#2563eb",
+                        "outline": "#737686",
+                        "inverse-on-surface": "#eef0ff",
+                        "surface-tint": "#0053db",
+                        "outline-variant": "#c3c6d7",
+                        "surface-bright": "#faf8ff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#131b2e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "64px",
+                        "lg": "40px",
+                        "sm": "16px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "base": "4px",
+                        "md": "24px",
+                        "xs": "8px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "mono-label": ["Courier Prime"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "mono-label": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<base target="_blank">
+</head>
+<body class="bg-surface font-body-md text-on-surface min-h-screen">
+<!-- SideNavBar (from JSON) -->
+<aside class="flex flex-col h-screen p-md bg-surface h-full w-64 fixed left-0 top-0 border-r border-outline-variant shadow-sm z-50">
+<div class="mb-lg px-2 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">insights</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">SentimentAI</h1>
+<p class="text-[10px] uppercase tracking-widest text-outline">Premium Analytics</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Dashboard Tab -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200 rounded-lg" href="dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<!-- Analytics Tab -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200 rounded-lg" href="analytics.html">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-body-md">Analytics</span>
+</a>
+<!-- News Feed Tab -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200 rounded-lg" href="search.html">
+<span class="material-symbols-outlined">newspaper</span>
+<span class="font-body-md">News Feed</span>
+</a>
+<!-- Reports Tab -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-body-md">Reports</span>
+</a>
+<!-- Settings Tab -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-md border-t border-outline-variant space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-md">Help Center</span>
+</a>
+<!-- Profile (Account) Tab - ACTIVE -->
+<a class="flex items-center gap-3 px-4 py-3 text-primary font-bold bg-secondary-fixed rounded-lg" href="profile.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-body-md">Account</span>
+</a>
+<div class="mt-4 px-2">
+<button class="w-full bg-primary text-on-primary font-bold py-3 px-4 rounded-xl hover:opacity-90 transition-all active:scale-95 shadow-sm">
+                    Upgrade to Pro
+                </button>
+</div>
+</div>
+</aside>
+<!-- TopNavBar (from JSON) -->
+<header class="fixed top-0 right-0 w-[calc(100%-256px)] z-40 bg-surface/80 backdrop-blur-md border-b border-outline-variant shadow-sm flex justify-between items-center h-16 px-md ml-64">
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full w-64 text-body-sm focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search insights..." type="text"/>
+</div>
+<nav class="hidden md:flex gap-6">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all" href="#">Market Overview</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all" href="analytics.html">Global Trends</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-all rounded-full hover:bg-surface-container-high relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-all rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+<div class="h-8 w-px bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-3">
+<span class="text-label-md font-bold text-on-surface hidden lg:block">Alexander Vogt</span>
+<div class="w-10 h-10 rounded-full border border-primary/20 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Professional studio portrait of a financial analyst, male, mid-30s, wearing a modern charcoal suit. The lighting is crisp and high-key against a clean, white minimalist studio background. The overall aesthetic is premium, high-contrast, and digital, perfectly matching the SentimentAI brand's sophisticated and authoritative tone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD14GHd5e-o06IeENdoLhq8QTPBtxyebbFhDc47DWZlyNK4JMCwp8xalqp7zvtyqPtwTuCEJDfsIZUmztRQZ6GVb2bZb9eU7BfS-a4pYCwWVrSkyY0CwhxK-W8olvAH8EwRUMdjfV5ZWMK6narWq6TIDaYQJIoUTpTPChcqU4IZhjuJlxqWepJmkOXKfOVWa4FhrxfoxhoPdDyM-s6X_Y5Zsr1KKk6Gv90k59G6gSyUxp1wkY_iTcG_sQAUiugP0jkFTrX_JzY1qec"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 px-xl pb-xl max-w-7xl mx-auto">
+<!-- Profile Header Section -->
+<section class="flex flex-col items-center mb-lg">
+<div class="relative group">
+<div class="w-32 h-32 rounded-full border-4 border-white shadow-xl overflow-hidden mb-4 ring-2 ring-primary/10 group-hover:ring-primary/30 transition-all">
+<img class="w-full h-full object-cover" data-alt="A large, clear professional headshot of a senior data scientist with a confident expression. The style is modern corporate photography, set in a bright, white-walled office with subtle architectural depth. The image uses a clean, high-contrast color palette of deep navy and bright white, evoking a sense of expertise and reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiOlLxVVuD-Vwej3yvJZUOktnyGL6zcktH_wlJ5ex0SIfMHoKKLU0ttEe-Qw268D4GzQMrrLx4NiHLThkVFFNO-N26-Lic94KLKrI6v6LCOmpqVMdE-uxJ0HpOjEVRk4C6NoGZaC8e0mKYGYimcQmKi1ezs3g3rwQCmF_YySOv_wQwUlmM7E29DhzuiUczJ-NC3pZqJBFpDq_zVnpoDiGSGEr7xJeT3tocpw8C56lOxmW63TKTzzsygDuGORcusaKxL9HwsXofdv0"/>
+</div>
+<button class="absolute bottom-4 right-0 bg-primary text-white p-2 rounded-full shadow-lg border-2 border-white hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+<h2 class="font-display-lg text-display-lg text-on-surface font-extrabold tracking-tight">Alexander Vogt</h2>
+<p class="text-body-lg text-on-surface-variant mb-2">alexander.vogt@sentiment-ai.com</p>
+<div class="flex items-center gap-2">
+<span class="px-4 py-1.5 bg-secondary-container text-on-secondary-container rounded-full text-label-md font-bold uppercase tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+                    Premium Member
+                </span>
+<span class="px-4 py-1.5 bg-surface-container-highest text-on-surface-variant rounded-full text-label-md font-bold uppercase tracking-wider">
+                    since Oct 2023
+                </span>
+</div>
+</section>
+<!-- Bento Grid Settings -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Account Details Card -->
+<div class="md:col-span-8 bg-white border border-outline-variant rounded-xl p-md shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-lg transition-all">
+<div class="flex justify-between items-center mb-6 pb-4 border-b border-outline-variant">
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Account Information</h3>
+<button class="text-primary font-bold text-body-sm hover:underline">Edit All</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-8">
+<div>
+<label class="text-label-md text-outline uppercase tracking-widest block mb-1">Full Name</label>
+<p class="font-body-md text-on-surface font-semibold">Alexander Vogt</p>
+</div>
+<div>
+<label class="text-label-md text-outline uppercase tracking-widest block mb-1">Email Address</label>
+<p class="font-body-md text-on-surface font-semibold">alexander.vogt@sentiment-ai.com</p>
+</div>
+<div>
+<label class="text-label-md text-outline uppercase tracking-widest block mb-1">Organization</label>
+<p class="font-body-md text-on-surface font-semibold">Vogt Partners Wealth Management</p>
+</div>
+<div>
+<label class="text-label-md text-outline uppercase tracking-widest block mb-1">Timezone</label>
+<p class="font-body-md text-on-surface font-semibold">GMT +1 (Berlin)</p>
+</div>
+<div>
+<label class="text-label-md text-outline uppercase tracking-widest block mb-1">API Key Status</label>
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-[18px]">key</span>
+<p class="font-mono-label text-mono-label">•••• •••• •••• 8291</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Subscription Status Card -->
+<div class="md:col-span-4 bg-white border border-outline-variant rounded-xl p-md shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-lg transition-all flex flex-col">
+<div class="mb-6 pb-4 border-b border-outline-variant">
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Plan Details</h3>
+</div>
+<div class="flex-1 space-y-4">
+<div class="p-4 bg-primary-fixed rounded-xl">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h4 class="font-bold text-on-primary-fixed">Premium Pro</h4>
+<p class="text-body-sm text-on-primary-fixed-variant">$49.00 / month</p>
+</div>
+<span class="material-symbols-outlined text-primary">workspace_premium</span>
+</div>
+<div class="w-full bg-white/30 h-1.5 rounded-full mt-4">
+<div class="bg-primary h-full rounded-full w-3/4"></div>
+</div>
+<p class="text-[11px] text-on-primary-fixed-variant mt-2 font-semibold">75% of monthly tokens used</p>
+</div>
+<ul class="space-y-3">
+<li class="flex items-center gap-3 text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                            Real-time Sentiment Analysis
+                        </li>
+<li class="flex items-center gap-3 text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                            Advanced NLP Models (v4)
+                        </li>
+<li class="flex items-center gap-3 text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                            Priority Customer Support
+                        </li>
+</ul>
+</div>
+<button class="w-full mt-6 bg-white border border-outline-variant text-on-surface font-bold py-3 rounded-xl hover:bg-surface-container-low transition-all">
+                    Manage Subscription
+                </button>
+</div>
+<!-- Preferences / Settings Options -->
+<div class="md:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Notification Settings -->
+<div class="bg-white border border-outline-variant rounded-xl p-md shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-3 mb-4">
+<div class="p-2 bg-surface-container-high rounded-lg text-primary">
+<span class="material-symbols-outlined">notifications_active</span>
+</div>
+<h4 class="font-bold text-on-surface">Notifications</h4>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-body-sm text-on-surface-variant">Email Alerts</span>
+<button class="w-10 h-5 bg-primary rounded-full relative transition-colors">
+<span class="absolute right-1 top-1 w-3 h-3 bg-white rounded-full"></span>
+</button>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-body-sm text-on-surface-variant">Weekly Digest</span>
+<button class="w-10 h-5 bg-outline-variant rounded-full relative transition-colors">
+<span class="absolute left-1 top-1 w-3 h-3 bg-white rounded-full"></span>
+</button>
+</div>
+</div>
+</div>
+<!-- Security Settings -->
+<div class="bg-white border border-outline-variant rounded-xl p-md shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-3 mb-4">
+<div class="p-2 bg-surface-container-high rounded-lg text-primary">
+<span class="material-symbols-outlined">security</span>
+</div>
+<h4 class="font-bold text-on-surface">Security</h4>
+</div>
+<div class="space-y-4">
+<button class="w-full flex justify-between items-center text-body-sm text-on-surface-variant hover:text-primary transition-colors">
+                            Change Password
+                            <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+<button class="w-full flex justify-between items-center text-body-sm text-on-surface-variant hover:text-primary transition-colors">
+                            Two-Factor Auth
+                            <span class="text-[10px] font-bold text-error uppercase">Disabled</span>
+</button>
+</div>
+</div>
+<!-- Integration Settings -->
+<div class="bg-white border border-outline-variant rounded-xl p-md shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-3 mb-4">
+<div class="p-2 bg-surface-container-high rounded-lg text-primary">
+<span class="material-symbols-outlined">hub</span>
+</div>
+<h4 class="font-bold text-on-surface">Integrations</h4>
+</div>
+<div class="flex gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center grayscale hover:grayscale-0 transition-all cursor-pointer">
+<span class="material-symbols-outlined">terminal</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center grayscale hover:grayscale-0 transition-all cursor-pointer">
+<span class="material-symbols-outlined">data_object</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center grayscale hover:grayscale-0 transition-all cursor-pointer">
+<span class="material-symbols-outlined">webhook</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Danger Zone -->
+<div class="mt-lg pt-lg border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-4">
+<div>
+<h5 class="font-bold text-on-surface">Danger Zone</h5>
+<p class="text-body-sm text-on-surface-variant">Permanently delete your account and all associated data.</p>
+</div>
+<button class="px-6 py-2.5 border border-error text-error rounded-xl font-bold hover:bg-error/5 transition-all">
+                Delete Account
+            </button>
+</div>
+</main>
+<!-- Micro-interaction script -->
+
+    <script src="profile.js"></script>
+    <script src="navigation.js"></script>
+</body></html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Register | SentimentAI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#196fc0",
+                        "secondary-fixed": "#d8e2ff",
+                        "tertiary-fixed": "#d4e3ff",
+                        "surface-dim": "#d2d9f4",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#004395",
+                        "inverse-primary": "#b4c5ff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#001c39",
+                        "tertiary-fixed-dim": "#a4c9ff",
+                        "surface-container-high": "#e2e7ff",
+                        "on-background": "#131b2e",
+                        "surface-container": "#eaedff",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#434655",
+                        "secondary-container": "#2170e4",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#dae2fd",
+                        "on-tertiary-fixed-variant": "#004883",
+                        "error-container": "#ffdad6",
+                        "primary": "#004ac6",
+                        "secondary": "#0058be",
+                        "on-secondary-container": "#fefcff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface": "#faf8ff",
+                        "background": "#faf8ff",
+                        "tertiary": "#00569c",
+                        "inverse-surface": "#283044",
+                        "on-primary-fixed": "#00174b",
+                        "on-primary-container": "#eeefff",
+                        "primary-fixed": "#dbe1ff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "surface-container-highest": "#dae2fd",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "surface-container-low": "#f2f3ff",
+                        "on-tertiary-container": "#ebf1ff",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#001a42",
+                        "primary-container": "#2563eb",
+                        "outline": "#737686",
+                        "inverse-on-surface": "#eef0ff",
+                        "surface-tint": "#0053db",
+                        "outline-variant": "#c3c6d7",
+                        "surface-bright": "#faf8ff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#131b2e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "64px",
+                        "lg": "40px",
+                        "sm": "16px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "base": "4px",
+                        "md": "24px",
+                        "xs": "8px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "mono-label": ["Courier Prime"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "mono-label": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+
+<base target="_blank">
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen overflow-x-hidden">
+<main class="flex min-h-screen w-full">
+<!-- Left Side: Registration Form -->
+<section class="flex-1 flex items-center justify-center p-md lg:p-xl z-10 bg-surface">
+<div class="w-full max-w-[440px]">
+<!-- Brand Header -->
+<div class="mb-lg">
+<div class="flex items-center gap-xs mb-sm">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">insights</span>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary tracking-tight">SentimentAI</h1>
+</div>
+<h2 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-background mb-xs">Create account</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Access premium AI news sentiment analytics today.</p>
+</div>
+<!-- Form -->
+<form class="space-y-sm" onsubmit="handleRegister(event)">
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest" for="full-name">Full Name</label>
+<input class="w-full h-11 px-md rounded-lg border border-outline-variant bg-surface-container-low focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none" id="full-name" name="full-name" placeholder="Enter your name" required="" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest" for="email">Email Address</label>
+<input class="w-full h-11 px-md rounded-lg border border-outline-variant bg-surface-container-low focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none" id="email" name="email" placeholder="name@company.com" required="" type="email"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest" for="password">Password</label>
+<input class="w-full h-11 px-md rounded-lg border border-outline-variant bg-surface-container-low focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none" id="password" name="password" placeholder="Create a strong password" required="" type="password"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest" for="confirm-password">Confirm Password</label>
+<input class="w-full h-11 px-md rounded-lg border border-outline-variant bg-surface-container-low focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none" id="confirm-password" name="confirm-password" placeholder="Repeat your password" required="" type="password"/>
+</div>
+<div class="pt-base">
+<button class="w-full h-11 bg-primary hover:bg-primary/90 text-on-primary font-bold rounded-lg transition-all active:scale-[0.98] shadow-md" type="submit">
+                            Register Account
+                        </button>
+</div>
+</form>
+<!-- Social/Other -->
+<div class="mt-lg text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                        Already have an account? 
+                        <a class="text-primary font-semibold hover:underline" href="index.html">Log in</a>
+</p>
+</div>
+<!-- Terms -->
+<div class="mt-xl text-center">
+<p class="font-label-md text-label-md text-outline">
+                        By clicking Register, you agree to our <a class="underline" href="#">Terms of Service</a> and <a class="underline" href="#">Privacy Policy</a>.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Right Side: Illustration & Premium Feel -->
+<section class="hidden lg:flex flex-1 relative bg-secondary-fixed overflow-hidden items-center justify-center p-xl">
+<!-- Background Texture/Gradient -->
+<div class="absolute inset-0 z-0">
+<div class="absolute top-0 left-0 w-full h-full opacity-30 bg-[radial-gradient(circle_at_50%_50%,#2563eb_0%,transparent_70%)]"></div>
+<div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+</div>
+<!-- Central Composition -->
+<div class="relative z-10 w-full max-w-2xl">
+<!-- Floating Card 1: Sentiment Meter -->
+<div class="glass-card absolute -top-12 -left-12 p-md rounded-xl w-64 animate-float">
+<div class="flex justify-between items-center mb-sm">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">News Sentiment</span>
+<span class="text-secondary font-bold font-body-sm text-body-sm">+82%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-error via-yellow-400 to-green-500 w-[82%] rounded-full relative">
+<div class="absolute right-0 top-0 h-full w-1 bg-white shadow-sm"></div>
+</div>
+</div>
+<div class="mt-xs flex justify-between font-label-md text-label-md text-outline">
+<span>Bearish</span>
+<span>Bullish</span>
+</div>
+</div>
+<!-- Main Visual Asset -->
+<div class="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white/50">
+<img class="w-full aspect-[4/3] object-cover" data-alt="A sophisticated 3D digital workspace scene featuring a glowing translucent holographic dashboard showing complex stock market data and news sentiment trends. The lighting is high-end and cinematic with soft blues and crisp whites, reflecting a premium fintech atmosphere. Floating icons of newspapers and financial bars drift in the background of a minimalist modern executive office." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbS3qc0CX-QlfaoVVa4WVEO7dSiSd1_4cJ8IzQBjSk7jjFw6bHPfUZIRp-tX_bKDd4T7fY3LOL9XBdoVwHZIa04kYhmWUOGlrcrly1L4C3hnoOQzN8F87PqKGyFWrQB6LMJqk3b0CGLmQwWebU3KyLAxrkZ_rxu7T_OiK9UUl5Wdg-niVpgrEvOGo4u7PyWOe4-9xIBlhCvfXmKlPI2-6yh7sF1ZYNQf1dT-dGlLC-agpvOGxjtQIWJ-huWer2uu3IW31ZxRs0W3M"/>
+<!-- Overlay Text -->
+<div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-lg">
+<h3 class="font-headline-sm text-headline-sm text-white mb-xs">Next-Gen Financial Intelligence</h3>
+<p class="font-body-sm text-body-sm text-white/80">Decode market noise with real-time sentiment analysis powered by advanced large language models.</p>
+</div>
+</div>
+<!-- Floating Card 2: Stock Pulse -->
+<div class="glass-card absolute -bottom-16 -right-12 p-md rounded-xl w-72 animate-float-delayed">
+<div class="flex items-center gap-sm mb-xs">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm">trending_up</span>
+</div>
+<span class="font-headline-sm text-headline-sm font-bold text-primary">Market Pulse</span>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between items-center border-b border-outline-variant pb-xs">
+<span class="font-body-sm text-body-sm">Global Tech</span>
+<span class="text-green-600 font-bold font-mono-label text-mono-label">Strong Buy</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-sm text-body-sm">Energy Sector</span>
+<span class="text-on-surface-variant font-bold font-mono-label text-mono-label">Neutral</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Decorative Elements -->
+<div class="absolute top-1/4 right-10 w-24 h-24 border-2 border-primary/20 rounded-full blur-xl animate-pulse"></div>
+<div class="absolute bottom-1/4 left-10 w-40 h-40 border-2 border-white/20 rounded-full blur-2xl"></div>
+</section>
+</main>
+
+    <script src="script.js"></script>
+</body></html>

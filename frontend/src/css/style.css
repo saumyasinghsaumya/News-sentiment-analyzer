@@ -1,0 +1,20 @@
+.material-symbols-outlined {
+font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+.glass-card {
+background: rgba(255, 255, 255, 0.8);
+backdrop-filter: blur(12px);
+border: 1px solid rgba(226, 232, 240, 0.8);
+box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+@keyframes float {
+0% { transform: translateY(0px); }
+50% { transform: translateY(-10px); }
+100% { transform: translateY(0px); }
+}
+.animate-float {
+animation: float 4s ease-in-out infinite;
+}
+.animate-float-delayed {
+animation: float 5s ease-in-out infinite 1s;
+}

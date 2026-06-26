@@ -1,0 +1,8 @@
+fastapi
+pymongo
+python-jose
+passlib
+celery
+redis
+google-generativeai
+python-dotenv

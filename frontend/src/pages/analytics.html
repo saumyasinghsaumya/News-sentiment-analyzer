@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SentimentAI | Deep Insights Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#196fc0",
+                    "secondary-fixed": "#d8e2ff",
+                    "tertiary-fixed": "#d4e3ff",
+                    "surface-dim": "#d2d9f4",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#004395",
+                    "inverse-primary": "#b4c5ff",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed": "#001c39",
+                    "tertiary-fixed-dim": "#a4c9ff",
+                    "surface-container-high": "#e2e7ff",
+                    "on-background": "#131b2e",
+                    "surface-container": "#eaedff",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#434655",
+                    "secondary-container": "#2170e4",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-variant": "#dae2fd",
+                    "on-tertiary-fixed-variant": "#004883",
+                    "error-container": "#ffdad6",
+                    "primary": "#004ac6",
+                    "secondary": "#0058be",
+                    "on-secondary-container": "#fefcff",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "surface": "#faf8ff",
+                    "background": "#faf8ff",
+                    "tertiary": "#00569c",
+                    "inverse-surface": "#283044",
+                    "on-primary-fixed": "#00174b",
+                    "on-primary-container": "#eeefff",
+                    "primary-fixed": "#dbe1ff",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "surface-tint": "#0053db",
+                    "outline": "#737686",
+                    "inverse-on-surface": "#eef0ff",
+                    "surface-bright": "#faf8ff",
+                    "on-tertiary": "#ffffff",
+                    "on-surface": "#131b2e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "64px",
+                    "lg": "40px",
+                    "sm": "16px",
+                    "container-max": "1280px",
+                    "gutter": "24px",
+                    "base": "4px",
+                    "md": "24px",
+                    "xs": "8px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "mono-label": ["Courier Prime"],
+                    "body-lg": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "mono-label": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+
+    <link rel="stylesheet" href="analytics.css">
+
+<base target="_blank">
+</head>
+<body class="font-body-md text-body-md">
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="flex flex-col h-screen p-md bg-surface dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shadow-sm h-full w-64 fixed left-0 top-0">
+<div class="mb-lg">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">SentimentAI</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Premium Analytics</p>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Dashboard (Inactive) -->
+<a class="flex items-center px-sm py-2 space-x-3 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors duration-200 rounded-lg group" href="dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<!-- Analytics (Active) -->
+<a class="flex items-center px-sm py-2 space-x-3 text-primary dark:text-inverse-primary font-bold bg-secondary-fixed dark:bg-secondary-container rounded-lg transition-transform active:scale-95" href="analytics.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+<span class="font-body-md">Analytics</span>
+</a>
+<!-- News Feed -->
+<a class="flex items-center px-sm py-2 space-x-3 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors duration-200 rounded-lg" href="search.html">
+<span class="material-symbols-outlined">newspaper</span>
+<span class="font-body-md">News Feed</span>
+</a>
+<!-- Reports -->
+<a class="flex items-center px-sm py-2 space-x-3 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-body-md">Reports</span>
+</a>
+<!-- Settings -->
+<a class="flex items-center px-sm py-2 space-x-3 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+</nav>
+<div class="pt-lg border-t border-outline-variant">
+<button class="w-full bg-primary text-on-primary font-bold py-3 rounded-xl shadow-md hover:opacity-90 transition-all mb-lg">
+                Upgrade to Pro
+            </button>
+<div class="space-y-1">
+<a class="flex items-center px-sm py-2 space-x-3 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-md">Help Center</span>
+</a>
+<a class="flex items-center px-sm py-2 space-x-3 text-on-surface-variant hover:text-primary transition-colors" href="profile.html">
+<span class="material-symbols-outlined">person</span>
+<span class="font-body-md">Account</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- TopNavBar (Authority: JSON) -->
+<header class="flex justify-between items-center h-16 px-md ml-64 bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-md fixed top-0 right-0 w-[calc(100%-256px)] z-40 border-b border-outline-variant dark:border-outline shadow-sm">
+<div class="flex items-center space-x-lg">
+<div class="relative focus-within:ring-2 focus-within:ring-primary/20 rounded-lg">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-lg font-body-sm w-64 focus:ring-0" placeholder="Search insights..." type="text"/>
+</div>
+<nav class="hidden lg:flex space-x-md">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all" href="#">Market Overview</a>
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1" href="analytics.html">Global Trends</a>
+</nav>
+</div>
+<div class="flex items-center space-x-sm">
+<button class="p-2 hover:bg-surface-container rounded-full transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 hover:bg-surface-container rounded-full transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-secondary-fixed overflow-hidden border border-outline-variant">
+<img class="h-full w-full object-cover" data-alt="A professional headshot of a corporate financial analyst in a modern office, wearing a navy blazer, with a blurred background showing high-end tech workspace, soft cinematic lighting, premium light-mode aesthetic, and high-fidelity textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaJTiCsRTqYS63GnhtFSkFsyaKutk-9Y_cWHRQl7lvyqaDokJV1uVTW4_ssNOCrUmEct6JjAIDcTG2whfh7mRSBjn_TwuxfrutIFXewVgXG945ReAuCtcnpwzmX3HcZzX_JC8PN75qcH375xD_jel7JW9uqR1dOSsdvS2S8YUSAEw8VaZTBVKqZCTEVfvg7ff64xHhhFLVBtz0Rmwc6hNYimicteQkwFXoAeU1784Dd2ygFqRiMXlYyh-vzv4TLzy253ci1PEKd44"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 px-xl pb-xl bg-background min-h-screen">
+<!-- Header Section -->
+<section class="flex justify-between items-end mb-lg">
+<div>
+<span class="font-label-md text-label-md text-primary uppercase tracking-widest">Deep Insights</span>
+<h2 class="font-display-lg text-display-lg text-on-background mt-2">Analytics Overview</h2>
+</div>
+<button class="flex items-center space-x-2 bg-white border border-outline-variant px-md py-2 rounded-xl text-on-surface font-bold hover:shadow-md transition-all active:scale-95">
+<span class="material-symbols-outlined">download</span>
+<span class="font-body-md">Export Report</span>
+</button>
+</section>
+<!-- KPI Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-lg">
+<div class="glass-card p-md rounded-xl">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">Total Articles</span>
+<span class="material-symbols-outlined text-primary">article</span>
+</div>
+<div class="font-display-lg-mobile text-display-lg-mobile font-bold">128,402</div>
+<div class="flex items-center text-emerald-600 font-label-md mt-2">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span>12.5% vs last week</span>
+</div>
+</div>
+<div class="glass-card p-md rounded-xl">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">Positive Sentiment</span>
+<span class="material-symbols-outlined text-emerald-500">sentiment_very_satisfied</span>
+</div>
+<div class="font-display-lg-mobile text-display-lg-mobile font-bold">64.2%</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-4">
+<div class="bg-emerald-500 h-full rounded-full" style="width: 64.2%"></div>
+</div>
+</div>
+<div class="glass-card p-md rounded-xl">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">Neutral Sentiment</span>
+<span class="material-symbols-outlined text-amber-500">sentiment_neutral</span>
+</div>
+<div class="font-display-lg-mobile text-display-lg-mobile font-bold">21.8%</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-4">
+<div class="bg-amber-500 h-full rounded-full" style="width: 21.8%"></div>
+</div>
+</div>
+<div class="glass-card p-md rounded-xl">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">Negative Sentiment</span>
+<span class="material-symbols-outlined text-error">sentiment_very_dissatisfied</span>
+</div>
+<div class="font-display-lg-mobile text-display-lg-mobile font-bold">14.0%</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-4">
+<div class="bg-error h-full rounded-full" style="width: 14.0%"></div>
+</div>
+</div>
+</section>
+<!-- Main Chart Section -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter mb-lg">
+<!-- Large Sentiment Trend Line Chart -->
+<div class="lg:col-span-2 glass-card p-md rounded-xl">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-sm text-headline-sm">Sentiment Trend Line</h3>
+<select class="bg-surface-container border-none text-label-md rounded-lg font-label-md focus:ring-primary/20">
+<option>Last 30 Days</option>
+<option>Last 7 Days</option>
+</select>
+</div>
+<div class="chart-container flex items-end justify-between space-x-1 pt-lg">
+<!-- Placeholder visual for trend line -->
+<div class="w-full h-full relative overflow-hidden">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 40">
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#2563EB" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#2563EB" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,35 Q10,30 20,32 T40,25 T60,20 T80,10 T100,15 L100,40 L0,40 Z" fill="url(#chartGradient)"></path>
+<path d="M0,35 Q10,30 20,32 T40,25 T60,20 T80,10 T100,15" fill="none" stroke="#2563EB" stroke-width="0.5"></path>
+</svg>
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none text-on-surface-variant/20 text-[10px]">
+<div class="border-t border-current w-full h-px"></div>
+<div class="border-t border-current w-full h-px"></div>
+<div class="border-t border-current w-full h-px"></div>
+<div class="border-t border-current w-full h-px"></div>
+</div>
+</div>
+</div>
+<div class="flex justify-between mt-md px-2 text-label-md text-on-surface-variant font-mono-label">
+<span>MAR 01</span>
+<span>MAR 08</span>
+<span>MAR 15</span>
+<span>MAR 22</span>
+<span>MAR 30</span>
+</div>
+</div>
+<!-- Distribution Pie Chart -->
+<div class="glass-card p-md rounded-xl flex flex-col">
+<h3 class="font-headline-sm text-headline-sm mb-md">Sentiment Distribution</h3>
+<div class="flex-1 flex flex-col items-center justify-center relative">
+<!-- Custom SVG Donut Chart -->
+<svg class="w-48 h-48 transform -rotate-90">
+<circle cx="96" cy="96" fill="none" r="80" stroke="#F1F5F9" stroke-width="24"></circle>
+<!-- Positive -->
+<circle cx="96" cy="96" fill="none" r="80" stroke="#2563EB" stroke-dasharray="502" stroke-dashoffset="180" stroke-width="24"></circle>
+<!-- Neutral -->
+<circle cx="96" cy="96" fill="none" r="80" stroke="#F59E0B" stroke-dasharray="502" stroke-dashoffset="400" stroke-width="24"></circle>
+<!-- Negative -->
+<circle cx="96" cy="96" fill="none" r="80" stroke="#F43F5E" stroke-dasharray="502" stroke-dashoffset="480" stroke-width="24"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-headline-md text-headline-md font-bold">Total</span>
+<span class="font-label-md text-label-md text-on-surface-variant">100%</span>
+</div>
+</div>
+<div class="space-y-2 mt-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="text-body-sm">Positive</span>
+</div>
+<span class="font-bold text-body-sm">64.2%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<div class="w-3 h-3 rounded-full bg-amber-500"></div>
+<span class="text-body-sm">Neutral</span>
+</div>
+<span class="font-bold text-body-sm">21.8%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<div class="w-3 h-3 rounded-full bg-error"></div>
+<span class="text-body-sm">Negative</span>
+</div>
+<span class="font-bold text-body-sm">14.0%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- AI Insights & Comparison -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<!-- Comparative Bar Chart -->
+<div class="glass-card p-md rounded-xl">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-sm text-headline-sm">Industry Comparison</h3>
+<span class="font-label-md text-label-md text-on-surface-variant">Sector Average %</span>
+</div>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between text-body-sm mb-2">
+<span>Technology</span>
+<span class="font-bold text-primary">82%</span>
+</div>
+<div class="h-3 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 82%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-body-sm mb-2">
+<span>Finance</span>
+<span class="font-bold text-primary">67%</span>
+</div>
+<div class="h-3 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 67%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-body-sm mb-2">
+<span>Healthcare</span>
+<span class="font-bold text-primary">54%</span>
+</div>
+<div class="h-3 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 54%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-body-sm mb-2">
+<span>Energy</span>
+<span class="font-bold text-primary">41%</span>
+</div>
+<div class="h-3 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 41%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Insights Panel -->
+<div class="relative rounded-xl overflow-hidden glass-card p-md flex flex-col">
+<div class="flex items-center space-x-2 mb-md text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h3 class="font-headline-sm text-headline-sm">AI Strategic Summary</h3>
+</div>
+<div class="bg-surface-container/50 border border-outline-variant p-md rounded-lg flex-1 relative z-10">
+<p class="font-body-md text-on-surface leading-relaxed italic">
+                        "Current analysis indicates a strong 12% uptick in bullish sentiment across the technology sector, primarily driven by breakthrough announcements in decentralized compute architectures. While macro-volatility persists in European markets, the internal SentimentAI model suggests a consolidation phase for the next 72 hours. Investors should monitor 'Regulatory Clarity' keywords which have shown a 4x frequency increase in the last session."
+                    </p>
+<div class="mt-lg flex items-center space-x-4">
+<div class="flex items-center space-x-2 text-emerald-600">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span class="text-label-md font-bold">Confidence: 94%</span>
+</div>
+<div class="flex items-center space-x-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="text-label-md">Updated 4m ago</span>
+</div>
+</div>
+</div>
+<!-- Subtle Decorative Element -->
+<div class="absolute -bottom-12 -right-12 w-48 h-48 bg-primary/5 rounded-full blur-3xl"></div>
+</div>
+</section>
+<!-- Detailed Sentiment Meter Footer -->
+<section class="mt-lg glass-card p-md rounded-xl">
+<h3 class="font-headline-sm text-headline-sm mb-lg text-center">Global Market Pulse</h3>
+<div class="max-w-3xl mx-auto">
+<div class="flex justify-between font-label-md text-label-md mb-2">
+<span class="text-error font-bold">Extreme Fear</span>
+<span class="text-on-surface-variant">Neutral</span>
+<span class="text-emerald-600 font-bold">Extreme Greed</span>
+</div>
+<div class="relative h-4 rounded-full sentiment-gradient shadow-inner">
+<!-- Sliding needle indicator -->
+<div class="absolute top-0 bottom-0 w-1 bg-white shadow-md border border-outline h-8 -top-2 left-[74%] transform -translate-x-1/2 rounded-full"></div>
+</div>
+<p class="text-center mt-md text-body-sm text-on-surface-variant">Current Reading: <span class="font-bold text-on-surface">74 (Greed)</span></p>
+</div>
+</section>
+</main>
+
+    <script src="analytics.js"></script>
+
+    <script src="navigation.js"></script>
+</body></html>
